@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Créer une proposition commerciale soignée et l’imprimer en PDF, sans compte ni service externe.">
+    <title>Proposition commerciale</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header no-print">
+      <div>
+        <p class="eyebrow">Atelier de proposition</p>
+        <h1>Proposition commerciale</h1>
+      </div>
+      <button class="button button-primary" type="button" data-print>Imprimer / PDF</button>
+    </header>
+
+    <main class="workspace">
+      <section class="editor no-print" aria-labelledby="editor-title">
+        <div class="section-heading">
+          <p class="eyebrow">Votre projet</p>
+          <h2 id="editor-title">Les informations</h2>
+          <p>Renseignez les champs, puis vérifiez l’aperçu à droite.</p>
+        </div>
+
+        <form id="proposal-form">
+          <fieldset>
+            <legend>Votre activité</legend>
+            <div class="field-grid">
+              <label>
+                Nom ou entreprise
+                <input name="providerName" type="text" autocomplete="organization" placeholder="Votre entreprise">
+              </label>
+              <label>
+                E-mail
+                <input name="providerEmail" type="email" autocomplete="email" placeholder="bonjour@entreprise.fr">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Client</legend>
+            <div class="field-grid">
+              <label>
+                Entreprise
+                <input name="clientName" type="text" autocomplete="organization" placeholder="Nom du client">
+              </label>
+              <label>
+                Contact
+                <input name="clientContact" type="text" autocomplete="name" placeholder="Prénom Nom">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Projet</legend>
+            <label>
+              Intitulé
+              <input name="projectName" type="text" placeholder="Refonte du site vitrine">
+            </label>
+            <label>
+              Description
+              <textarea name="description" rows="4" placeholder="Contexte, objectifs et périmètre de la mission"></textarea>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Prestations</legend>
+            <div id="items" class="items"></div>
+            <button class="button button-secondary" type="button" data-add-item>Ajouter une prestation</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Conditions</legend>
+            <div class="field-grid field-grid-three">
+              <label>
+                Référence
+                <input name="reference" type="text">
+              </label>
+              <label>
+                Date d’émission
+                <input name="issueDate" type="date">
+              </label>
+              <label>
+                Validité (jours)
+                <input name="validityDays" type="number" min="1" step="1">
+              </label>
+            </div>
+            <label>
+              Notes ou conditions particulières
+              <textarea name="notes" rows="3" placeholder="Modalités de paiement, livrables, prochaines étapes"></textarea>
+            </label>
+          </fieldset>
+
+          <div class="form-actions">
+            <button class="button button-quiet" type="button" data-reset>Réinitialiser</button>
+            <output data-save-status>Enregistré dans ce navigateur</output>
+          </div>
+        </form>
+        <p class="privacy-note">Aucune donnée n’est envoyée à un serveur. Le brouillon reste dans ce navigateur.</p>
+      </section>
+
+      <section class="preview" aria-label="Aperçu de la proposition">
+        <article class="proposal-paper">
+          <header class="proposal-header">
+            <div>
+              <p class="eyebrow">Proposition commerciale</p>
+              <h2 data-preview="projectName">Votre projet</h2>
+            </div>
+            <div class="proposal-reference">
+              <strong data-preview="reference">—</strong>
+              <span>Émise le <span data-preview="issueDate">—</span></span>
+              <span>Valable jusqu’au <span data-preview="validUntil">—</span></span>
+            </div>
+          </header>
+
+          <div class="proposal-parties">
+            <div>
+              <p class="label">Préparée par</p>
+              <strong data-preview="providerName">—</strong>
+              <span data-preview="providerEmail">—</span>
+            </div>
+            <div>
+              <p class="label">Pour</p>
+              <strong data-preview="clientName">—</strong>
+              <span data-preview="clientContact">—</span>
+            </div>
+          </div>
+
+          <p class="proposal-description" data-preview="description">—</p>
+
+          <table class="proposal-table">
+            <thead>
+              <tr>
+                <th scope="col">Prestation</th>
+                <th scope="col">Qté</th>
+                <th scope="col">Prix unitaire</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody data-preview-items></tbody>
+            <tfoot>
+              <tr>
+                <th colspan="3" scope="row">Total</th>
+                <td data-preview-total>0,00 €</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <section class="proposal-notes">
+            <h3>Notes</h3>
+            <p data-preview="notes">—</p>
+          </section>
+
+          <footer class="proposal-footer">
+            <span data-preview="providerName">—</span>
+            <span data-preview="reference">—</span>
+          </footer>
+        </article>
+      </section>
+    </main>
+
+    <template id="item-template">
+      <div class="item-row" data-item-id>
+        <label class="item-description">
+          Description
+          <input data-item-field="description" type="text" placeholder="Design et développement">
+        </label>
+        <label>
+          Quantité
+          <input data-item-field="quantity" type="number" min="0" step="1">
+        </label>
+        <label>
+          Prix unitaire (€)
+          <input data-item-field="unitPrice" type="number" min="0" step="0.01">
+        </label>
+        <output class="item-total" data-item-total>0,00 €</output>
+        <button class="remove-item" type="button" data-remove-item aria-label="Retirer la prestation">Retirer</button>
+      </div>
+    </template>
+
+    <script src="proposal.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
